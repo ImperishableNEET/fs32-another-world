@@ -13,6 +13,15 @@ with sync_playwright() as engine:
     iframe.locator('canvas').wait_for()
     frame=page.frames[-1]
     frame.evaluate("""() => {
+      const mixer=window.fieldAudioMixer;
+      window.fieldAudioMixer=(...args)=>{
+        const bus=mixer(...args),setReply=bus.setStereoReply.bind(bus);
+        bus.setStereoReply=(...values)=>{
+          window.testReply=values;
+          return setReply(...values);
+        };
+        return bus;
+      };
       const connect=AudioNode.prototype.connect;window.testPeak=0;
       AudioNode.prototype.connect=function(destination,...args){
         if(destination===this.context.destination){
@@ -29,8 +38,9 @@ with sync_playwright() as engine:
     }""")
     iframe.locator('#audio').click()
     reply=iframe.locator('#reply')
-    reply.click()
+    reply.wait_for()
     assert reply.get_attribute('aria-pressed')=='true'
+    assert frame.evaluate('testReply')==[.14,.10]
     iframe.locator('#water').click()
     page.keyboard.down('ArrowUp')
     frame.wait_for_function('awDiagnostics().actorY===182 && awDiagnostics().actorX===200',timeout=15000)
@@ -55,6 +65,7 @@ with sync_playwright() as engine:
     assert intro['part']==16001 and not intro['failure']
     reply.click()
     assert reply.get_attribute('aria-pressed')=='false'
+    assert frame.evaluate('testReply')==[0,0]
     assert frame.evaluate('awDiagnostics().part')==16001
     print('Intro',intro)
     browser.close()

@@ -115,7 +115,10 @@
   const reply=document.querySelector('#reply');
   function enable(){audio.enable().then(async ()=>{
     document.querySelector('#audio').hidden=true;
-    if(audio.mixer?.setStereoReply&&await audio.mixer.ready)reply.hidden=false;
+    if(audio.mixer?.setStereoReply&&await audio.mixer.ready){
+      audio.setStereoReply(reply.getAttribute('aria-pressed')==='true');
+      reply.hidden=false;
+    }
   }).catch(e=>{status.textContent=e.message;});}
   reply.onclick=()=>{
     const enabled=reply.getAttribute('aria-pressed')!=='true';

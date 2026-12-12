@@ -37,10 +37,15 @@ with sync_playwright() as engine:
     restored=int(canvas.get_attribute('data-restored-pixels'))
     assert restored>0,restored
     print('Pixels restored through the FS32 tag plane:',restored)
-    mast=canvas.evaluate(MAST)
-    page.frame_locator('#cartridge-screen').locator('#light').check()
+    light=page.frame_locator('#cartridge-screen').locator('#light')
+    assert light.is_checked()
     page.frames[-1].wait_for_function("Number(document.querySelector('canvas').dataset.shadedPixels)>0")
     lit=canvas.evaluate(MAST)
+    light.uncheck()
+    page.frames[-1].wait_for_function(
+        "(lit) => document.querySelector('canvas').getContext('2d')"
+        ".getImageData(60,158,1,1).data.some((value,i)=>value!==lit[i])",arg=lit[0])
+    mast=canvas.evaluate(MAST)
     assert lit[0]!=mast[0] and lit[1]==mast[1],(mast,lit)
     print('Visible sail pixels and horizontal centroid:',start,end)
     browser.close()

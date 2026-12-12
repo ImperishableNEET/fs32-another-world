@@ -2,7 +2,7 @@
 
 Build the DOS adapter locally with your own game files, then open **private/Another World.private.html**. It boots at the playable pool. **Hold Up to swim to the surface**, then hold **Right + Space** to run along the shore into the next room. The arrows move, Up also jumps, Down crouches and Space performs the contextual action. The footer can restart the pool or play the laboratory intro. Click **Enable sound** if the browser requires a gesture. Mount **private/Another World.private.fc32** in the standalone FS32 player to use the cartridge separately.
 
-After enabling sound, use **Stereo reply** to compare the original tracker and effects in place through the FS32 mix. The preview opens with the reply off.
+After enabling sound, use **Stereo reply** to compare the original tracker and effects in place through the FS32 mix. Stereo reply is on when you enable sound.
 
 The local installation uses Interplay's DOS preview under its included personal, noncommercial license. The browser player embeds its files and works offline. Keep game-bearing cartridges and HTML private. The DOS license and README are inside the cartridge. The verification archive SHA-256 is `84631d1af62a6a4f50861fba740813773330a663498a3245ebea6b6afa68465a`. [DOS preview archive](https://www.dosgamesarchive.com/download/out-of-this-world)
 
@@ -27,7 +27,7 @@ The Firefox test boots the standalone HTML, swims out of the pool with keyboard 
 
 ## Original motion study
 
-**Motion Study.html** contains original bytecode, shapes and colors. Use the arrow keys to fly the sail between two masts. A two-part foreground silhouette restores the landscape through the FS32 surface tag plane and leaves the gap untouched. Select **Light the near masts** to remap the restored mast pixels through the indexed shade table. The DOS interpreter uses the same masked page restore for its background-copy polygons. The accompanying **motion-study.fc32** mounts in FS32. Rebuild with `python build.py` and verify with `python test_firefox.py`.
+**Motion Study.html** contains original bytecode, shapes and colors. Use the arrow keys to fly the sail between two masts. A two-part foreground silhouette restores the landscape through the FS32 surface tag plane and leaves the gap untouched. **Light the near masts** remaps the restored mast pixels through the indexed shade table by default. Clear the checkbox to see the original color. The DOS interpreter uses the same masked page restore for its background-copy polygons. The accompanying **motion-study.fc32** mounts in FS32. Rebuild with `python build.py` and verify with `python test_firefox.py`.
 
 An individual compatible scene can also be packaged from three unpacked resources.
 
